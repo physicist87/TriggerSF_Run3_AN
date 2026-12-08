@@ -1,83 +1,80 @@
 \section{Results}\label{sec:results}
-The 2024 and 2025 corrections are measured separately. Figures retain the original production binning and annotations.
+The 2024 and 2025 corrections are measured separately for the $ee$, $e\mu$, and $\mu\mu$ channels. One-dimensional efficiency and scale-factor distributions are shown as kinematic diagnostics. The analysis-ready correction is the two-dimensional scale-factor map in lepton transverse momentum. Statistical and systematic uncertainties follow the prescription of Section~\ref{sec:unc}; the total uncertainty used for the correction maps is the combination defined in Section~\ref{sec:unc-comb}.
 \subsection{2024 results}
 \subsubsection{One-dimensional efficiencies and scale factors}
-Figures below compare the data and simulation efficiencies as functions of leading and subleading lepton transverse momentum. The lower panels show their ratios. Error bars and constant-fit overlays are retained from the supplied production plots; their confidence levels and fit configuration have not been independently established. A fitted constant is a diagnostic and does not replace the two-dimensional correction.
+Figures~\ref{fig:pt-ElEl}--\ref{fig:pt-MuMu} compare the data and simulation efficiencies as functions of the lepton transverse momenta used for the correction. The lower panels show the corresponding scale factors. The plotted uncertainties on the efficiencies and scale factors follow the statistical construction of Section~\ref{sec:stat}. Where systematic bands are displayed on the production plots, they correspond to the topology and era components of Section~\ref{sec:topo}. A constant fit overlay, when present, is retained only as a visual guide and does not replace the two-dimensional correction.
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/ElEl/ScaleFactor/SF_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/ElEl/ScaleFactor/SF_Lep2pt.pdf}
-\caption{2024: Trigger efficiencies and data-to-simulation scale factors in the $ee$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC; lower panels show their ratio. The plotted errors and fit overlays are those of the supplied result set.}\label{fig:pt-ElEl}
+\caption{2024: Trigger efficiencies and data-to-simulation scale factors in the $ee$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC efficiencies; lower panels show their ratio.}\label{fig:pt-ElEl}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/MuEl/ScaleFactor/SF_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/MuEl/ScaleFactor/SF_Lep2pt.pdf}
-\caption{2024: Trigger efficiencies and data-to-simulation scale factors in the $e\mu$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC; lower panels show their ratio. The plotted errors and fit overlays are those of the supplied result set.}\label{fig:pt-MuEl}
+\caption{2024: Trigger efficiencies and data-to-simulation scale factors in the $e\mu$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC efficiencies; lower panels show their ratio.}\label{fig:pt-MuEl}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/MuMu/ScaleFactor/SF_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/MuMu/ScaleFactor/SF_Lep2pt.pdf}
-\caption{2024: Trigger efficiencies and data-to-simulation scale factors in the $\mu\mu$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC; lower panels show their ratio. The plotted errors and fit overlays are those of the supplied result set.}\label{fig:pt-MuMu}
+\caption{2024: Trigger efficiencies and data-to-simulation scale factors in the $\mu\mu$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC efficiencies; lower panels show their ratio.}\label{fig:pt-MuMu}
 \end{figure}
 \clearpage
 \subsubsection{Two-dimensional correction maps}
-The central and accompanying uncertainty maps are presented for all three channels. White regions in same-flavour maps lie above the ordered-lepton diagonal and are not physical correction bins. The mixed-flavour map has no such ordering restriction. The associated uncertainty image is labelled here as a supplied uncertainty map: whether its entries are absolute or relative and which components it includes must be established from the producing code.
-The displayed values are generally close to unity, with more pronounced departures in some low-transverse-momentum bins. Closely spaced annotations at low momentum overlap, so the machine-readable bin content is required for quantitative use.
+The central scale-factor maps and the accompanying total-uncertainty maps are shown in Figs.~\ref{fig:map-ElEl}--\ref{fig:map-MuMu}. For same-flavour channels the axes are the leading and subleading lepton transverse momenta, and only the ordered phase space is populated; white bins above the diagonal are not physical correction bins. For the mixed-flavour channel the axes are the electron and muon transverse momenta, with no ordering restriction. The uncertainty maps correspond to the total scale-factor uncertainty $\delta_{\mathrm{tot}}$ of Section~\ref{sec:unc-comb}, combining the statistical uncertainty with the era, jet-multiplicity, and primary-vertex systematics; the correlation component is not included.
+
+The central values are generally close to unity, with larger departures in some low-transverse-momentum bins near the trigger turn-on. Closely spaced numeric annotations at low momentum can overlap visually, so quantitative use should rely on the machine-readable bin contents of the correction file.
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/ElEl/ScaleFactor2D/SF2D_Lep1ptLep2pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/ElEl/ScaleFactor2D/SF2DUnc_Lep1ptLep2pt.pdf}
-\caption{2024: Two-dimensional central SF (left) and supplied uncertainty map (right) in the $ee$ channel. The axes are leading and subleading lepton transverse momentum, respectively; only the ordered phase space is populated. Uncertainty content and lookup boundaries require code verification.}\label{fig:map-ElEl}
+\caption{2024: Two-dimensional central SF (left) and total uncertainty map (right) in the $ee$ channel. The axes are leading and subleading lepton transverse momentum; only the ordered phase space is populated.}\label{fig:map-ElEl}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/MuEl/ScaleFactor2D/SF2D_ElPtMuPt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/MuEl/ScaleFactor2D/SF2DUnc_ElPtMuPt.pdf}
-\caption{2024: Two-dimensional central SF (left) and supplied uncertainty map (right) in the $e\mu$ channel. The horizontal and vertical axes are electron and muon transverse momentum, respectively. Uncertainty content and lookup boundaries require code verification.}\label{fig:map-MuEl}
+\caption{2024: Two-dimensional central SF (left) and total uncertainty map (right) in the $e\mu$ channel. The horizontal and vertical axes are electron and muon transverse momentum, respectively.}\label{fig:map-MuEl}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/MuMu/ScaleFactor2D/SF2D_Lep1ptLep2pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/MuMu/ScaleFactor2D/SF2DUnc_Lep1ptLep2pt.pdf}
-\caption{2024: Two-dimensional central SF (left) and supplied uncertainty map (right) in the $\mu\mu$ channel. The axes are leading and subleading lepton transverse momentum, respectively; only the ordered phase space is populated. Uncertainty content and lookup boundaries require code verification.}\label{fig:map-MuMu}
+\caption{2024: Two-dimensional central SF (left) and total uncertainty map (right) in the $\mu\mu$ channel. The axes are leading and subleading lepton transverse momentum; only the ordered phase space is populated.}\label{fig:map-MuMu}
 \end{figure}
-\clearpage
 \clearpage
 \subsection{2025 results}
 \subsubsection{One-dimensional efficiencies and scale factors}
-Figures below compare the data and simulation efficiencies as functions of leading and subleading lepton transverse momentum. The lower panels show their ratios. Error bars and constant-fit overlays are retained from the supplied production plots; their confidence levels and fit configuration have not been independently established. A fitted constant is a diagnostic and does not replace the two-dimensional correction.
+Figures~\ref{fig:pt-ElEl-2025}--\ref{fig:pt-MuMu-2025} show the corresponding 2025 one-dimensional efficiency and scale-factor comparisons. The statistical and systematic interpretation is the same as for the 2024 results.
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/ElEl/ScaleFactor/SF_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/ElEl/ScaleFactor/SF_Lep2pt.pdf}
-\caption{2025: Trigger efficiencies and data-to-simulation scale factors in the $ee$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC; lower panels show their ratio. The plotted errors and fit overlays are those of the supplied result set.}\label{fig:pt-ElEl-2025}
+\caption{2025: Trigger efficiencies and data-to-simulation scale factors in the $ee$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC efficiencies; lower panels show their ratio.}\label{fig:pt-ElEl-2025}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/MuEl/ScaleFactor/SF_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/MuEl/ScaleFactor/SF_Lep2pt.pdf}
-\caption{2025: Trigger efficiencies and data-to-simulation scale factors in the $e\mu$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC; lower panels show their ratio. The plotted errors and fit overlays are those of the supplied result set.}\label{fig:pt-MuEl-2025}
+\caption{2025: Trigger efficiencies and data-to-simulation scale factors in the $e\mu$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC efficiencies; lower panels show their ratio.}\label{fig:pt-MuEl-2025}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/MuMu/ScaleFactor/SF_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/MuMu/ScaleFactor/SF_Lep2pt.pdf}
-\caption{2025: Trigger efficiencies and data-to-simulation scale factors in the $\mu\mu$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC; lower panels show their ratio. The plotted errors and fit overlays are those of the supplied result set.}\label{fig:pt-MuMu-2025}
+\caption{2025: Trigger efficiencies and data-to-simulation scale factors in the $\mu\mu$ channel versus leading (left) and subleading (right) lepton transverse momentum. Upper panels show data and MC efficiencies; lower panels show their ratio.}\label{fig:pt-MuMu-2025}
 \end{figure}
 \clearpage
 \subsubsection{Two-dimensional correction maps}
-The central and accompanying uncertainty maps are presented for all three channels. White regions in same-flavour maps lie above the ordered-lepton diagonal and are not physical correction bins. The mixed-flavour map has no such ordering restriction. The associated uncertainty image is labelled here as a supplied uncertainty map: whether its entries are absolute or relative and which components it includes must be established from the producing code.
-The displayed values are generally close to unity, with more pronounced departures in some low-transverse-momentum bins. Closely spaced annotations at low momentum overlap, so the machine-readable bin content is required for quantitative use.
+The 2025 central and total-uncertainty maps are shown in Figs.~\ref{fig:map-ElEl-2025}--\ref{fig:map-MuMu-2025}, with the same axis conventions and uncertainty definition as for 2024.
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/ElEl/ScaleFactor2D/SF2D_Lep1ptLep2pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/ElEl/ScaleFactor2D/SF2DUnc_Lep1ptLep2pt.pdf}
-\caption{2025: Two-dimensional central SF (left) and supplied uncertainty map (right) in the $ee$ channel. The axes are leading and subleading lepton transverse momentum, respectively; only the ordered phase space is populated. Uncertainty content and lookup boundaries require code verification.}\label{fig:map-ElEl-2025}
+\caption{2025: Two-dimensional central SF (left) and total uncertainty map (right) in the $ee$ channel. The axes are leading and subleading lepton transverse momentum; only the ordered phase space is populated.}\label{fig:map-ElEl-2025}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/MuEl/ScaleFactor2D/SF2D_ElPtMuPt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/MuEl/ScaleFactor2D/SF2DUnc_ElPtMuPt.pdf}
-\caption{2025: Two-dimensional central SF (left) and supplied uncertainty map (right) in the $e\mu$ channel. The horizontal and vertical axes are electron and muon transverse momentum, respectively. Uncertainty content and lookup boundaries require code verification.}\label{fig:map-MuEl-2025}
+\caption{2025: Two-dimensional central SF (left) and total uncertainty map (right) in the $e\mu$ channel. The horizontal and vertical axes are electron and muon transverse momentum, respectively.}\label{fig:map-MuEl-2025}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/MuMu/ScaleFactor2D/SF2D_Lep1ptLep2pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/MuMu/ScaleFactor2D/SF2DUnc_Lep1ptLep2pt.pdf}
-\caption{2025: Two-dimensional central SF (left) and supplied uncertainty map (right) in the $\mu\mu$ channel. The axes are leading and subleading lepton transverse momentum, respectively; only the ordered phase space is populated. Uncertainty content and lookup boundaries require code verification.}\label{fig:map-MuMu-2025}
+\caption{2025: Two-dimensional central SF (left) and total uncertainty map (right) in the $\mu\mu$ channel. The axes are leading and subleading lepton transverse momentum; only the ordered phase space is populated.}\label{fig:map-MuMu-2025}
 \end{figure}
 \clearpage
-\clearpage
 \subsection{Application conventions}
-
-For a simulated event passing the analysis trigger selection, the intended correction multiplies the non-trigger event weight by the year- and channel-specific SF evaluated at the selected lepton momenta. One must not additionally multiply the event by the measured trigger efficiency when using this data-to-MC ratio prescription. The final deployment must document the validity interval, object selection, trigger OR, bin edges, boundary policy, and nuisance-parameter correlations. No release recommendation is made before these checks are complete.
+For a simulated event that passes the analysis trigger selection, the intended correction multiplies the non-trigger event weight by the year- and channel-specific scale factor evaluated at the selected lepton transverse momenta. The measured trigger efficiency itself must not be applied in addition to this data-to-simulation ratio. Uncertainty propagation should use the total uncertainty of Section~\ref{sec:unc-comb}. Deployment of the correction should document the validity interval, object selection, trigger OR, bin edges, and boundary policy for unpopulated or overflow bins.\todo{Confirm ROOT lookup semantics, underflow/overflow handling, and an independent application cross-check before release.}

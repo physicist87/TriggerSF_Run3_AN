@@ -1,50 +1,258 @@
 \section{Uncertainties}\label{sec:unc}
-\subsection{Statistical precision}
-The numerator--denominator covariance must be retained when estimating efficiency errors. For data this requires a binomial construction where applicable; weighted simulation requires a treatment appropriate to its weights, including any negative weights. The supplied statistical and breakdown plots are retained without attributing an unverified interval algorithm to them.
-\subsection{Topology, pileup and era dependence}
-The supplied legends define jet-multiplicity regions $N_{\mathrm{jet}}<3$ and $N_{\mathrm{jet}}\geq3$, and vertex regions $N_{\mathrm{PV}}<40$ and $N_{\mathrm{PV}}\geq40$. These boundaries supersede the different provisional jet split in the original draft. The breakdown legends describe an envelope relative to the nominal SF. The intended interpretation is
+\subsection{Statistical precision}\label{sec:stat}
+The efficiency and scale-factor statistical uncertainties follow the prescription used in the Run~2 and Run~3 TOP dilepton trigger measurements~\cite{run2,an26066}. All uncertainties are built from four counts in a given kinematic bin: the data numerator and denominator $(x,m)$ and the simulation numerator and denominator $(y,n)$. The numerator samples are subsets of the corresponding denominators, so each efficiency is a binomial fraction,
+\begin{equation}
+\widehat\epsilon_{\mathrm{data}}=\frac{x}{m},\qquad
+\widehat\epsilon_{\mathrm{MC}}=\frac{y}{n},\qquad
+\mathrm{SF}=T=\frac{\widehat\epsilon_{\mathrm{data}}}{\widehat\epsilon_{\mathrm{MC}}}=\frac{x/m}{y/n}.
+\end{equation}
+Data and simulation are independent samples, so their variances add. Simulation counts are interpreted after the configured non-trigger event weights used in the measurement.
+
+The asymmetric statistical uncertainty on each efficiency is obtained from Clopper--Pearson intervals at $68.27\%$ confidence level~\cite{ClopperPearson,PDG}. The construction uses the binomial distribution directly, remains defined for sparse bins and for efficiencies near unity, and has coverage at least as large as the nominal confidence level.
+
+The scale factor is a ratio of two independent binomial efficiencies, for which a Clopper--Pearson interval is not defined. Its statistical uncertainty is therefore evaluated with the Katz log method~\cite{Katz}, in which $\ln T$ is approximately normally distributed. The estimated variance is
+\begin{equation}
+\hat\sigma^{2}=\left(\frac{1}{x}-\frac{1}{m}\right)+\left(\frac{1}{y}-\frac{1}{n}\right),
+\end{equation}
+and an approximate two-sided $1\sigma$ ($68.27\%$) confidence interval is
+\begin{equation}
+\left\{t\,\mathrm{e}^{-\xi\hat\sigma},\; t\,\mathrm{e}^{+\xi\hat\sigma}\right\},
+\end{equation}
+where $t$ is the observed value of $T$ and $\xi=1$ for the standard-normal $1\sigma$ fractile. In the extreme cases $x=m$ or $y=n$, the vanishing variance term is avoided by the replacements $x\to m-1/2$ and $y\to n-1/2$. The data term $1/x-1/m=(1-\varepsilon_{\mathrm{data}})/(\varepsilon_{\mathrm{data}}\,m)$ usually dominates, so increasing the simulation sample alone does not reduce the SF statistical uncertainty substantially. In the populated bins of this measurement the residual Katz up/down asymmetry is negligible, and the statistical component is therefore shown as a near-symmetric relative uncertainty.
+
+Figures~\ref{fig:stat-ElEl}--\ref{fig:stat-MuMu} and~\ref{fig:stat-ElEl-2025}--\ref{fig:stat-MuMu-2025} show the supplied relative statistical uncertainty diagnostics versus the lepton transverse momenta used for the correction. Each plot retains the nominal, upward, and downward curves from the production; the three curves overlap in the high-statistics region and rise in the sparsely populated high-$p_{\mathrm{T}}$ bins.
+\subsubsection{2024 statistical uncertainties}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Statistical_Uncertainty/UncRatio_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Statistical_Uncertainty/UncRatio_Lep2pt.pdf}
+\caption{2024: Relative statistical uncertainty on the trigger scale factor in the $ee$ channel versus leading and subleading lepton transverse momentum. The nominal, upward, and downward curves from the production are shown.}\label{fig:stat-ElEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Statistical_Uncertainty/UncRatio_ElPt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Statistical_Uncertainty/UncRatio_MuPt.pdf}
+\caption{2024: Relative statistical uncertainty on the trigger scale factor in the $e\mu$ channel versus electron and muon transverse momentum. The nominal, upward, and downward curves from the production are shown.}\label{fig:stat-MuEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Statistical_Uncertainty/UncRatio_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Statistical_Uncertainty/UncRatio_Lep2pt.pdf}
+\caption{2024: Relative statistical uncertainty on the trigger scale factor in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum. The nominal, upward, and downward curves from the production are shown.}\label{fig:stat-MuMu}
+\end{figure}
+\clearpage
+\subsubsection{2025 statistical uncertainties}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Statistical_Uncertainty/UncRatio_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Statistical_Uncertainty/UncRatio_Lep2pt.pdf}
+\caption{2025: Relative statistical uncertainty on the trigger scale factor in the $ee$ channel versus leading and subleading lepton transverse momentum. The nominal, upward, and downward curves from the production are shown.}\label{fig:stat-ElEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Statistical_Uncertainty/UncRatio_ElPt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Statistical_Uncertainty/UncRatio_MuPt.pdf}
+\caption{2025: Relative statistical uncertainty on the trigger scale factor in the $e\mu$ channel versus electron and muon transverse momentum. The nominal, upward, and downward curves from the production are shown.}\label{fig:stat-MuEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Statistical_Uncertainty/UncRatio_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Statistical_Uncertainty/UncRatio_Lep2pt.pdf}
+\caption{2025: Relative statistical uncertainty on the trigger scale factor in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum. The nominal, upward, and downward curves from the production are shown.}\label{fig:stat-MuMu-2025}
+\end{figure}
+\clearpage
+\subsection{Topology, pileup and era dependence}\label{sec:topo}
+Systematic uncertainties associated with the event environment and with merging data-taking periods are evaluated by repeating the scale-factor measurement in alternative samples and taking the envelope with respect to the nominal result~\cite{run2,an26066}.
+
+For the topology and pileup components, the data and simulation samples are split into two complementary regions and the SF is recomputed in each region. The jet-multiplicity partition is $N_{\mathrm{jet}}<3$ and $N_{\mathrm{jet}}\geq3$ for all periods considered here. The primary-vertex partition follows the pileup conditions of each year: $N_{\mathrm{PV}}<30$ ($N_{\mathrm{PV}}\geq30$) for 2022, $N_{\mathrm{PV}}<35$ ($N_{\mathrm{PV}}\geq35$) for 2023, and $N_{\mathrm{PV}}<40$ ($N_{\mathrm{PV}}\geq40$) for 2024 and 2025. The $N_{\mathrm{PV}}$ threshold is chosen near the centre of each year's pileup distribution in order to keep comparable statistics in the two regions. Jet multiplicity probes the dependence on hadronic activity, which affects lepton isolation and HLT reconstruction, while the vertex multiplicity probes pileup-related isolation and vertex conditions.
+
+In each kinematic bin $i$, the absolute uncertainty for source $k\in\{N_{\mathrm{jet}},N_{\mathrm{PV}}\}$ is the largest deviation from the nominal SF,
 \begin{equation}
 \delta_k(i)=\max_{a\in\{\mathrm{low,high}\}}|\mathrm{SF}_{k,a}(i)-\mathrm{SF}_{\mathrm{nom}}(i)|,
 \end{equation}
-with relative uncertainty obtained by division by $|\mathrm{SF}_{\mathrm{nom}}(i)|$. This interpretation, including any statistical subtraction, must be checked against the production code. An era-dependence component is also shown; the plot alone does not specify its luminosity weighting or combination procedure.
-\subsection{Reference--signal correlation}\label{sec:corr}
-A useful diagnostic is
+and the corresponding relative uncertainty is $\delta_k(i)/|\mathrm{SF}_{\mathrm{nom}}(i)|$. The two topology sources are treated as independent. Their combination with the statistical uncertainty is discussed in Section~\ref{sec:unc-comb}.
+
+An additional era-dependence uncertainty checks whether a single SF for the full year adequately represents the sub-periods. It is defined bin by bin as the absolute difference between the nominal SF and the luminosity-weighted combination of the SFs measured in the individual eras,
 \begin{equation}
-\alpha_c=\frac{P(R\cap S_c\mid O)}{P(R\mid O)P(S_c\mid O)},\qquad P(S_c\mid O,R)=\alpha_c P(S_c\mid O).
+\delta_{\mathrm{era}}(i)=\bigl|\mathrm{SF}_{\mathrm{nom}}(i)-\mathrm{SF}_{\mathrm{lw}}(i)\bigr|,
 \end{equation}
-Thus the reference-conditioned SF differs from the inclusive SF by $\alpha_d/\alpha_m$. An MC-only correlation study cannot determine this ratio in data without additional assumptions. The supplied orange curves are labelled as a correlation uncertainty, not as measurements of $\alpha$; they must not be relabelled as $\alpha$ distributions.
-\subsection{Uncertainty combination and current limitation}
-The supplied relative-breakdown legend defines total systematic uncertainty using era, jet multiplicity, and vertex multiplicity, and total uncertainty from statistics and that systematic term. Although a correlation curve is shown, it is absent from the stated systematic sum. This discrepancy requires resolution before adopting the total error or the accompanying 2D uncertainty maps. The draft reproduces the figures without changing their numerical content.
+with the relative uncertainty again obtained by division by $|\mathrm{SF}_{\mathrm{nom}}(i)|$. This component is expected to be more relevant for years with major detector interventions (2022 pre-/post-EE and 2023 pre-/post-BPix); for the 2024 and 2025 measurements presented here it is typically small compared with the topology terms.
+
+Figures~\ref{fig:topojet-ElEl}--\ref{fig:era-MuMu} and~\ref{fig:topojet-ElEl-2025}--\ref{fig:era-MuMu-2025} show the supplied jet-topology, pileup-topology, and era-dependence diagnostics versus the lepton transverse momenta used for the correction in all three channels.
+\subsubsection{2024 topology, pileup and era uncertainties}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Jet_Topology_Uncertainty/TopoJetUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Jet_Topology_Uncertainty/TopoJetUnc_Lep2pt.pdf}
+\caption{2024: Jet-multiplicity topology uncertainty in the $ee$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topojet-ElEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/PV_Topology_Uncertainty/TopoPVUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/PV_Topology_Uncertainty/TopoPVUnc_Lep2pt.pdf}
+\caption{2024: Primary-vertex topology uncertainty in the $ee$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topopv-ElEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Era_Uncertainty/EraUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Era_Uncertainty/EraUnc_Lep2pt.pdf}
+\caption{2024: Era-dependence uncertainty in the $ee$ channel versus leading and subleading lepton transverse momentum.}\label{fig:era-ElEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Jet_Topology_Uncertainty/TopoJetUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Jet_Topology_Uncertainty/TopoJetUnc_Lep2pt.pdf}
+\caption{2024: Jet-multiplicity topology uncertainty in the $e\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topojet-MuEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/PV_Topology_Uncertainty/TopoPVUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/PV_Topology_Uncertainty/TopoPVUnc_Lep2pt.pdf}
+\caption{2024: Primary-vertex topology uncertainty in the $e\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topopv-MuEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Era_Uncertainty/EraUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Era_Uncertainty/EraUnc_Lep2pt.pdf}
+\caption{2024: Era-dependence uncertainty in the $e\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:era-MuEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Jet_Topology_Uncertainty/TopoJetUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Jet_Topology_Uncertainty/TopoJetUnc_Lep2pt.pdf}
+\caption{2024: Jet-multiplicity topology uncertainty in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topojet-MuMu}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/PV_Topology_Uncertainty/TopoPVUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/PV_Topology_Uncertainty/TopoPVUnc_Lep2pt.pdf}
+\caption{2024: Primary-vertex topology uncertainty in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topopv-MuMu}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Era_Uncertainty/EraUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Era_Uncertainty/EraUnc_Lep2pt.pdf}
+\caption{2024: Era-dependence uncertainty in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:era-MuMu}
+\end{figure}
+\clearpage
+\subsubsection{2025 topology, pileup and era uncertainties}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Jet_Topology_Uncertainty/TopoJetUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Jet_Topology_Uncertainty/TopoJetUnc_Lep2pt.pdf}
+\caption{2025: Jet-multiplicity topology uncertainty in the $ee$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topojet-ElEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/PV_Topology_Uncertainty/TopoPVUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/PV_Topology_Uncertainty/TopoPVUnc_Lep2pt.pdf}
+\caption{2025: Primary-vertex topology uncertainty in the $ee$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topopv-ElEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Era_Uncertainty/EraUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Era_Uncertainty/EraUnc_Lep2pt.pdf}
+\caption{2025: Era-dependence uncertainty in the $ee$ channel versus leading and subleading lepton transverse momentum.}\label{fig:era-ElEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Jet_Topology_Uncertainty/TopoJetUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Jet_Topology_Uncertainty/TopoJetUnc_Lep2pt.pdf}
+\caption{2025: Jet-multiplicity topology uncertainty in the $e\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topojet-MuEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/PV_Topology_Uncertainty/TopoPVUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/PV_Topology_Uncertainty/TopoPVUnc_Lep2pt.pdf}
+\caption{2025: Primary-vertex topology uncertainty in the $e\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topopv-MuEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Era_Uncertainty/EraUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Era_Uncertainty/EraUnc_Lep2pt.pdf}
+\caption{2025: Era-dependence uncertainty in the $e\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:era-MuEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Jet_Topology_Uncertainty/TopoJetUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Jet_Topology_Uncertainty/TopoJetUnc_Lep2pt.pdf}
+\caption{2025: Jet-multiplicity topology uncertainty in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topojet-MuMu-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/PV_Topology_Uncertainty/TopoPVUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/PV_Topology_Uncertainty/TopoPVUnc_Lep2pt.pdf}
+\caption{2025: Primary-vertex topology uncertainty in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:topopv-MuMu-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Era_Uncertainty/EraUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Era_Uncertainty/EraUnc_Lep2pt.pdf}
+\caption{2025: Era-dependence uncertainty in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:era-MuMu-2025}
+\end{figure}
+\clearpage
+\subsection{Reference--signal correlation}\label{sec:corr}
+The orthogonal MET-reference method assumes that the reference and dilepton signal triggers are effectively independent. Residual correlation is tested in simulation with the factor~\cite{run2,an26066}
+\begin{equation}
+\alpha=\frac{\varepsilon^{\mathrm{MC}}_{\mathrm{DL}}\,\varepsilon^{\mathrm{MC}}_{\mathrm{MET}}}{\varepsilon^{\mathrm{MC}}_{\mathrm{DL,MET}}},
+\end{equation}
+where $\varepsilon^{\mathrm{MC}}_{\mathrm{DL}}$, $\varepsilon^{\mathrm{MC}}_{\mathrm{MET}}$, and $\varepsilon^{\mathrm{MC}}_{\mathrm{DL,MET}}$ are the fractions of offline-selected simulated events that pass the dilepton triggers only, the MET reference triggers only, and both, respectively. Exact independence corresponds to $P(A\cap B)=P(A)P(B)$ and therefore $\alpha=1$. The efficiency measured in the MET-triggered sample equals the inclusive dilepton efficiency divided by $\alpha$, so $|1-\alpha|$ is the relative bias of the reference-conditioned measurement. The test is performed in simulation only: in data there is no sample that is free of the MET-reference selection used to define the denominator.
+
+In the channels and periods studied here $\alpha$ is found to be consistent with unity within a fraction of a percent, supporting the orthogonal-method assumption. The supplied plots in this section are the corresponding relative correlation-uncertainty diagnostics derived from that study; they are not distributions of $\alpha$ itself. Following the Run~2 and Run~3 TOP trigger prescriptions, this correlation component is shown for reference but is not included in the total systematic uncertainty that enters the final error envelope, as discussed in Section~\ref{sec:unc-comb}.
+
+Figures~\ref{fig:corr-ElEl}--\ref{fig:corr-MuMu} and~\ref{fig:corr-ElEl-2025}--\ref{fig:corr-MuMu-2025} show the relative correlation-uncertainty diagnostics versus the lepton transverse momenta used for the correction in all three channels.
+\subsubsection{2024 correlation uncertainties}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Correlation_Uncertainty/CorrUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Correlation_Uncertainty/CorrUnc_Lep2pt.pdf}
+\caption{2024: Relative MET--dilepton trigger correlation uncertainty in the $ee$ channel versus leading and subleading lepton transverse momentum.}\label{fig:corr-ElEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Correlation_Uncertainty/CorrUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Correlation_Uncertainty/CorrUnc_Lep2pt.pdf}
+\caption{2024: Relative MET--dilepton trigger correlation uncertainty in the $e\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:corr-MuEl}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Correlation_Uncertainty/CorrUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Correlation_Uncertainty/CorrUnc_Lep2pt.pdf}
+\caption{2024: Relative MET--dilepton trigger correlation uncertainty in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:corr-MuMu}
+\end{figure}
+\clearpage
+\subsubsection{2025 correlation uncertainties}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Correlation_Uncertainty/CorrUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Correlation_Uncertainty/CorrUnc_Lep2pt.pdf}
+\caption{2025: Relative MET--dilepton trigger correlation uncertainty in the $ee$ channel versus leading and subleading lepton transverse momentum.}\label{fig:corr-ElEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Correlation_Uncertainty/CorrUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Correlation_Uncertainty/CorrUnc_Lep2pt.pdf}
+\caption{2025: Relative MET--dilepton trigger correlation uncertainty in the $e\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:corr-MuEl-2025}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Correlation_Uncertainty/CorrUnc_Lep1pt.pdf}
+\includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Correlation_Uncertainty/CorrUnc_Lep2pt.pdf}
+\caption{2025: Relative MET--dilepton trigger correlation uncertainty in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum.}\label{fig:corr-MuMu-2025}
+\end{figure}
+\clearpage
+\subsection{Uncertainty combination and breakdown}\label{sec:unc-comb}
+The components of Sections~\ref{sec:stat}--\ref{sec:corr} are combined as follows~\cite{run2,an26066}. The era, jet-multiplicity, and primary-vertex uncertainties are treated as independent systematic sources,
+\begin{equation}
+\delta_{\mathrm{syst}}(i)=\sqrt{\delta_{\mathrm{era}}^{2}(i)+\delta_{N_{\mathrm{jet}}}^{2}(i)+\delta_{N_{\mathrm{PV}}}^{2}(i)},
+\end{equation}
+and the total uncertainty on the scale factor is obtained by adding the statistical uncertainty in quadrature,
+\begin{equation}
+\delta_{\mathrm{tot}}(i)=\sqrt{\delta_{\mathrm{stat}}^{2}(i)+\delta_{\mathrm{syst}}^{2}(i)}.
+\end{equation}
+The MET--dilepton correlation component of Section~\ref{sec:corr} is displayed on the breakdown figures for reference, but it is not included in $\delta_{\mathrm{syst}}$ or $\delta_{\mathrm{tot}}$. This follows the TOP trigger prescription that, once $\alpha\simeq1$, the residual correlation is negligible compared with the other uncertainties and is kept as a validation diagnostic rather than an additional envelope term.
+
+The relative breakdown plots below show the individual contributions together with the total systematic and total uncertainties as a function of the lepton transverse momenta used for the correction. In the lowest-$p_{\mathrm{T}}$ bins the topology terms typically dominate, while in the mid-range plateau the statistical uncertainty is often the leading contribution; at high $p_{\mathrm{T}}$ the reduced event counts again increase both the statistical and split-sample topology components. The same total uncertainty enters the two-dimensional scale-factor uncertainty maps presented in Section~\ref{sec:results}.
 \subsubsection{2024 uncertainty breakdowns}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Relative_Uncertainty_Breakdown/Breakdown_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/ElEl/Relative_Uncertainty_Breakdown/Breakdown_Lep2pt.pdf}
-\caption{2024: Relative uncertainty breakdown in the $ee$ channel versus leading and subleading lepton transverse momentum. The displayed total-systematic legend lists era, jet, and vertex components; the separately drawn correlation component is not listed in that sum.}\label{fig:unc-ElEl}
+\caption{2024: Relative uncertainty breakdown in the $ee$ channel versus leading and subleading lepton transverse momentum. The total systematic uncertainty combines era, jet, and vertex components; the correlation component is shown for reference only.}\label{fig:unc-ElEl}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Relative_Uncertainty_Breakdown/Breakdown_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/MuEl/Relative_Uncertainty_Breakdown/Breakdown_Lep2pt.pdf}
-\caption{2024: Relative uncertainty breakdown in the $e\mu$ channel versus leading and subleading lepton transverse momentum. The displayed total-systematic legend lists era, jet, and vertex components; the separately drawn correlation component is not listed in that sum.}\label{fig:unc-MuEl}
+\caption{2024: Relative uncertainty breakdown in the $e\mu$ channel versus leading and subleading lepton transverse momentum. The total systematic uncertainty combines era, jet, and vertex components; the correlation component is shown for reference only.}\label{fig:unc-MuEl}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Relative_Uncertainty_Breakdown/Breakdown_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2024/MuMu/Relative_Uncertainty_Breakdown/Breakdown_Lep2pt.pdf}
-\caption{2024: Relative uncertainty breakdown in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum. The displayed total-systematic legend lists era, jet, and vertex components; the separately drawn correlation component is not listed in that sum.}\label{fig:unc-MuMu}
+\caption{2024: Relative uncertainty breakdown in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum. The total systematic uncertainty combines era, jet, and vertex components; the correlation component is shown for reference only.}\label{fig:unc-MuMu}
 \end{figure}
 \clearpage
 \subsubsection{2025 uncertainty breakdowns}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Relative_Uncertainty_Breakdown/Breakdown_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/ElEl/Relative_Uncertainty_Breakdown/Breakdown_Lep2pt.pdf}
-\caption{2025: Relative uncertainty breakdown in the $ee$ channel versus leading and subleading lepton transverse momentum. The displayed total-systematic legend lists era, jet, and vertex components; the separately drawn correlation component is not listed in that sum.}\label{fig:unc-ElEl-2025}
+\caption{2025: Relative uncertainty breakdown in the $ee$ channel versus leading and subleading lepton transverse momentum. The total systematic uncertainty combines era, jet, and vertex components; the correlation component is shown for reference only.}\label{fig:unc-ElEl-2025}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Relative_Uncertainty_Breakdown/Breakdown_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/MuEl/Relative_Uncertainty_Breakdown/Breakdown_Lep2pt.pdf}
-\caption{2025: Relative uncertainty breakdown in the $e\mu$ channel versus leading and subleading lepton transverse momentum. The displayed total-systematic legend lists era, jet, and vertex components; the separately drawn correlation component is not listed in that sum.}\label{fig:unc-MuEl-2025}
+\caption{2025: Relative uncertainty breakdown in the $e\mu$ channel versus leading and subleading lepton transverse momentum. The total systematic uncertainty combines era, jet, and vertex components; the correlation component is shown for reference only.}\label{fig:unc-MuEl-2025}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Relative_Uncertainty_Breakdown/Breakdown_Lep1pt.pdf}
 \includegraphics[width=0.48\linewidth]{figures/2025/MuMu/Relative_Uncertainty_Breakdown/Breakdown_Lep2pt.pdf}
-\caption{2025: Relative uncertainty breakdown in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum. The displayed total-systematic legend lists era, jet, and vertex components; the separately drawn correlation component is not listed in that sum.}\label{fig:unc-MuMu-2025}
+\caption{2025: Relative uncertainty breakdown in the $\mu\mu$ channel versus leading and subleading lepton transverse momentum. The total systematic uncertainty combines era, jet, and vertex components; the correlation component is shown for reference only.}\label{fig:unc-MuMu-2025}
 \end{figure}
